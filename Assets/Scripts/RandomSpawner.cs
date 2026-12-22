@@ -5,12 +5,12 @@ using UnityEngine.AI;
 
 public class RandomSpawner : MonoBehaviour
 {
-    public GameObject enemyPrefab;
+    public GameObject[] enemyPrefabs;
     public Transform player;
     public float spawnInterval = 3f;
     public float minX = -10f;
     public float maxX = 11f;
-    public float spawnY = 5f;
+    public float spawnY = 1f;
     public float minZ = -10f;
     public float maxZ = 11f;
     void Start()
@@ -22,9 +22,10 @@ public class RandomSpawner : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(spawnInterval);
-            if (enemyPrefab == null) continue;
+            if (enemyPrefabs.Length == 0) continue;
             Vector3 randomSpawnPosition = new Vector3(Random.Range(minX, maxX), spawnY, Random.Range(minZ, maxZ));
-            GameObject spawnedEnemy = Instantiate(enemyPrefab, randomSpawnPosition, Quaternion.identity);
+            int random = Random.Range(0, enemyPrefabs.Length);
+            GameObject spawnedEnemy = Instantiate(enemyPrefabs[random], randomSpawnPosition, Quaternion.identity);
             EnemyFollow follow = spawnedEnemy.GetComponent<EnemyFollow>();
             if (follow != null)
             {
