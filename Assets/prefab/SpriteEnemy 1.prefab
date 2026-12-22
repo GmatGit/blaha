@@ -79,6 +79,8 @@ MonoBehaviour:
   enemy: {fileID: 4036299933164736504}
   player: {fileID: 0}
   turnSpeed: 10
+  damage: 1
+  attackCooldown: 1
 --- !u!195 &4036299933164736504
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -97,8 +99,8 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 5.3
-  m_BaseOffset: 2.6
+  m_Height: 8.18
+  m_BaseOffset: 4.04
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
 --- !u!212 &-1227342089136769489
@@ -179,8 +181,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 5.16, y: 5.6, z: 0.2}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 9.4728155, y: 8.4, z: 0.19999965}
+  m_Center: {x: -1.1435913, y: 0, z: 0}
 --- !u!114 &-7483763175313460995
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -11,7 +11,8 @@ public class PlayerShooting : MonoBehaviour
     public AudioClip fireClip;
     public AudioClip emptyClip;
     public float fireRate = 0.1f;
-    public int magazineSize = 13;
+    public int magazineSize;
+    public int maxMagSize = 13;
     public bool canFire = true;
     public TextMeshProUGUI magazineSizeUI;
 
@@ -22,6 +23,13 @@ public class PlayerShooting : MonoBehaviour
 
         glockShotAudio = GetComponent<AudioSource>();
 
+        magazineSize = maxMagSize;
+
+        magazineSizeUI.SetText(magazineSize.ToString());
+    }
+
+    void Update()
+    {
         magazineSizeUI.SetText(magazineSize.ToString());
     }
 
@@ -48,7 +56,7 @@ public class PlayerShooting : MonoBehaviour
             }
 
             magazineSize--;
-            magazineSizeUI.SetText(magazineSize.ToString());
+            //magazineSizeUI.SetText(magazineSize.ToString());
 
             glock17Idle.SetActive(false);
             glock17Firing.SetActive(true);
