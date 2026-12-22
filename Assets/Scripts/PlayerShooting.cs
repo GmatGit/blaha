@@ -17,7 +17,7 @@ public class PlayerShooting : MonoBehaviour
 
     void Start()
     {
-        glock17Idle.SetActive(true);
+        glock17Idle.SetActive(false);
         glock17Firing.SetActive(false);
 
         glockShotAudio = GetComponent<AudioSource>();
@@ -29,6 +29,24 @@ public class PlayerShooting : MonoBehaviour
     {
         if (magazineSize > 0)
         {
+            RaycastHit hit;
+            if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit))
+            {
+                EnemyLife target = hit.collider.GetComponentInParent<EnemyLife>();
+
+                if (target != null)
+                {
+                    if (target.isDead)
+                    {
+                        Destroy(target.gameObject);
+                    }
+                    else
+                    {
+                        target.Death();
+                    }
+                }
+            }
+
             magazineSize--;
             magazineSizeUI.SetText(magazineSize.ToString());
 

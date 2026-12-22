@@ -11,6 +11,9 @@ public class InputManager : MonoBehaviour
     public PlayerMotor motor;
     public PlayerLook look;
     public PlayerShooting shooting;
+    public AudioClip combatSong;
+    public AudioSource musicPlayer;
+    public CanvasManager canvasManager;
     void Awake()
     {
         playerInput = new PlayerInput();
@@ -27,6 +30,15 @@ public class InputManager : MonoBehaviour
 
         if (shooting.canFire && Input.GetMouseButtonDown(0))
         {
+            if (musicPlayer.clip != combatSong)
+            {
+                canvasManager.ActivateCombat();
+
+                musicPlayer.Stop();
+                musicPlayer.clip = combatSong;
+                musicPlayer.Play();
+            }
+
             shooting.canFire = false;
             StartCoroutine(shooting.Shooting());
         }
